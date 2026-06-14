@@ -1,0 +1,519 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+}
+
+.probabilitySection {
+  background: linear-gradient(180deg, #E8F5E9 0%, $color-bg-page 100%);
+  padding: $spacing-xl $page-padding;
+  padding-top: $spacing-lg;
+}
+
+.section {
+  margin: 0 $page-padding;
+  margin-bottom: $spacing-md;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.sectionIcon {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: $radius-sm;
+  background: $color-primary-pale;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+}
+
+.alignmentCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.progressItem {
+  margin-bottom: $spacing-lg;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  margin-left: $spacing-sm;
+
+  &.success {
+    background: rgba(0, 180, 42, 0.1);
+    color: $color-success;
+  }
+
+  &.warning {
+    background: rgba(255, 125, 0, 0.1);
+    color: $color-warning;
+  }
+
+  &.error {
+    background: rgba(245, 63, 63, 0.1);
+    color: $color-error;
+  }
+}
+
+.areaComparison {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-lg;
+  border-top: 1rpx solid $color-divider;
+}
+
+.areaItem {
+  text-align: center;
+}
+
+.areaLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+}
+
+.areaValue {
+  font-size: 32rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.areaUnit {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.areaArrow {
+  font-size: 40rpx;
+  color: $color-primary;
+  font-weight: $font-weight-bold;
+}
+
+.affinityCard {
+  background: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &.warning {
+    border-color: $color-warning;
+    background: rgba(255, 125, 0, 0.05);
+  }
+
+  &.danger {
+    border-color: $color-error;
+    background: rgba(245, 63, 63, 0.05);
+    animation: shake 0.5s ease-in-out;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8rpx); }
+  75% { transform: translateX(8rpx); }
+}
+
+.affinityHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.affinityTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.affinityScore {
+  font-size: 32rpx;
+  font-weight: $font-weight-bold;
+}
+
+.good .affinityScore { color: $color-success; }
+.warning .affinityScore { color: $color-warning; }
+.danger .affinityScore { color: $color-error; }
+
+.affinityLevel {
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.good .affinityLevel {
+  background: rgba(0, 180, 42, 0.15);
+  color: $color-success;
+}
+
+.warning .affinityLevel {
+  background: rgba(255, 125, 0, 0.15);
+  color: $color-warning;
+}
+
+.danger .affinityLevel {
+  background: rgba(245, 63, 63, 0.15);
+  color: $color-error;
+}
+
+.affinityMessage {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+  margin-bottom: $spacing-sm;
+}
+
+.affinityTips {
+  padding: $spacing-sm $spacing-md;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+.phenologyCard {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.phenologyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.phenologyTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: #1565C0;
+}
+
+.phaseBadge {
+  padding: $spacing-xs $spacing-md;
+  background: rgba(21, 101, 192, 0.15);
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: #1565C0;
+}
+
+.dateRange {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: $spacing-md 0;
+}
+
+.dateItem {
+  text-align: center;
+}
+
+.dateLabel {
+  font-size: $font-size-xs;
+  color: #1976D2;
+  margin-bottom: $spacing-xs;
+}
+
+.dateValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: #0D47A1;
+}
+
+.dateArrow {
+  font-size: 32rpx;
+  color: #1976D2;
+}
+
+.daysRemaining {
+  text-align: center;
+  padding: $spacing-md;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+}
+
+.daysNumber {
+  font-size: 48rpx;
+  font-weight: $font-weight-bold;
+  color: #1565C0;
+}
+
+.daysLabel {
+  font-size: $font-size-sm;
+  color: #1976D2;
+  margin-left: $spacing-xs;
+}
+
+.conditions {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.conditionItem {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: $radius-md;
+  padding: $spacing-sm;
+  text-align: center;
+}
+
+.condLabel {
+  font-size: $font-size-xs;
+  color: #1976D2;
+  margin-bottom: 4rpx;
+}
+
+.condValue {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: #0D47A1;
+}
+
+.tipsList {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: $radius-md;
+  padding: $spacing-md;
+}
+
+.tipItem {
+  font-size: $font-size-xs;
+  color: #1565C0;
+  line-height: $line-height-normal;
+  margin-bottom: $spacing-xs;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &::before {
+    content: '• ';
+    font-weight: $font-weight-bold;
+  }
+}
+
+.bindingComparison {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.bindingOption {
+  flex: 1;
+  background: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  text-align: center;
+  transition: all $transition-base;
+
+  &.active {
+    border-color: $color-primary;
+    background: $color-primary-pale;
+  }
+}
+
+.optionTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.optionValue {
+  font-size: 28rpx;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xs;
+}
+
+.loose .optionValue { color: #4CAF50; }
+.normal .optionValue { color: $color-primary; }
+.tight .optionValue { color: $color-warning; }
+
+.optionUnit {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.optionRate {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  margin-top: $spacing-xs;
+}
+
+.rateGood { color: $color-success; font-weight: $font-weight-semibold; }
+.rateWarn { color: $color-warning; font-weight: $font-weight-semibold; }
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.detailCard {
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  text-align: center;
+}
+
+.detailLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+}
+
+.detailValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.detailUnit {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-left: 4rpx;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx $page-padding;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 120rpx;
+  margin-bottom: $spacing-lg;
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.emptyDesc {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  line-height: $line-height-loose;
+}
+
+.emptyBtn {
+  @include button-reset;
+  margin-top: $spacing-xl;
+  padding: 0 $spacing-xl;
+  height: $button-height-lg;
+  background: $color-primary-gradient;
+  border-radius: $radius-button;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc($spacing-md + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10rpx);
+  border-top: 1rpx solid $color-divider;
+  display: flex;
+  gap: $spacing-md;
+  z-index: 100;
+}
+
+.btnSecondary {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  background: $color-bg-card;
+  border: 2rpx solid $color-primary;
+  border-radius: $radius-button;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $color-primary;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    background: $color-primary-pale;
+  }
+}
+
+.btnPrimary {
+  @include button-reset;
+  flex: 2;
+  height: $button-height-lg;
+  background: $color-primary-gradient;
+  border-radius: $radius-button;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    background: $color-text-disabled;
+    opacity: 0.6;
+  }
+}
+
+.regionPicker {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: $spacing-sm $spacing-md;
+  margin-left: $spacing-sm;
+  border: 1rpx solid $color-border;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}

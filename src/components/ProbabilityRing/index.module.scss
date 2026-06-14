@@ -1,0 +1,121 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg;
+}
+
+.ringWrapper {
+  position: relative;
+  width: 280rpx;
+  height: 280rpx;
+}
+
+.ringSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ringBg {
+  fill: none;
+  stroke: $color-bg-hover;
+  stroke-width: 24;
+}
+
+.ringProgress {
+  fill: none;
+  stroke-width: 24;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease-in-out;
+}
+
+.high {
+  stroke: $color-success;
+}
+
+.medium {
+  stroke: $color-warning;
+}
+
+.low {
+  stroke: $color-error;
+}
+
+.centerContent {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.probabilityValue {
+  font-size: 56rpx;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+}
+
+.high .probabilityValue {
+  color: $color-success;
+}
+
+.medium .probabilityValue {
+  color: $color-warning;
+}
+
+.low .probabilityValue {
+  color: $color-error;
+}
+
+.probabilityUnit {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  margin-top: $spacing-xs;
+}
+
+.label {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-top: $spacing-md;
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  margin-top: $spacing-xs;
+  text-align: center;
+  max-width: 400rpx;
+}
+
+.statusTag {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  margin-top: $spacing-md;
+
+  &.high {
+    background: rgba(0, 180, 42, 0.1);
+    color: $color-success;
+  }
+
+  &.medium {
+    background: rgba(255, 125, 0, 0.1);
+    color: $color-warning;
+  }
+
+  &.low {
+    background: rgba(245, 63, 63, 0.1);
+    color: $color-error;
+  }
+}

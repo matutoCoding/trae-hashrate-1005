@@ -1,0 +1,79 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  width: 100%;
+}
+
+.barHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+}
+
+.barLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.barValue {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.barTrack {
+  width: 100%;
+  height: 12rpx;
+  background: $color-bg-hover;
+  border-radius: $radius-round;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: $radius-round;
+  transition: width 0.5s ease-in-out;
+}
+
+.high {
+  background: linear-gradient(90deg, $color-primary 0%, $color-success 100%);
+}
+
+.medium {
+  background: linear-gradient(90deg, $color-vitality 0%, $color-warning 100%);
+}
+
+.low {
+  background: linear-gradient(90deg, #FF8A80 0%, $color-error 100%);
+}
+
+.info {
+  background: linear-gradient(90deg, $color-info 0%, #40A9FF 100%);
+}
+
+.withLabel {
+  position: relative;
+}
+
+.stepMarkers {
+  display: flex;
+  justify-content: space-between;
+  margin-top: $spacing-xs;
+  padding: 0 2rpx;
+}
+
+.stepMarker {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: $color-border;
+}
+
+.stepLabel {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  margin-top: $spacing-xs;
+  text-align: center;
+  width: 100%;
+}
